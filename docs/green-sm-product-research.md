@@ -15,12 +15,12 @@ Mindmap được dựng theo phương pháp ở [mục 1 của README](../README
 | Thành phần XMind | Cách dùng trong mindmap này |
 | --- | --- |
 | Chủ đề trung tâm | "Green SM – gọi xe điện"; Note ghi mục tiêu nghiên cứu |
-| Cấu trúc | Logic Chart (trái → phải): đọc theo thứ tự 1 → 9 và các bước B1 → B5 |
+| Cấu trúc | Ảnh web hiển thị dạng **Mind Map tỏa hai bên** cho dễ đọc; file `.xmind` gốc dùng **Logic Chart (trái → phải)** để đọc theo thứ tự `1 → 9` và gom trọn 4 Boundary |
 | Nhánh cấp 1 | 9 khía cạnh theo đề bài |
 | Boundary | 4 trụ cột gom 9 nhánh (mục 2.5), đáp ứng quy tắc 3–5 trụ cột |
 | Note, Label, Relationship | Mục 2.2 – 2.4 |
 
-**Cách dùng:** xem sơ đồ tổng quan ở mục 2.1 bên dưới, hoặc mở file `Mindmap-Green-SM.xmind` (đã có sẵn Note, Label, Relationship, Boundary) và đối chiếu chi tiết theo các bảng mục 2.2 – 2.5.
+**Cách dùng:** xem sơ đồ tổng quan ở mục 2.1 bên dưới (hiển thị dạng tỏa tròn để tránh rối mắt trên web), hoặc tải và mở file [Mindmap-Green-SM.xmind](Mindmap-Green-SM.xmind) trên XMind (đã dựng sẵn Logic Chart cùng 64 Note, 21 Label, 8 Relationship và 4 Boundary) và đối chiếu chi tiết theo các bảng mục 2.2 – 2.5.
 
 ### 2.1 Sơ đồ Mindmap Green SM
 
