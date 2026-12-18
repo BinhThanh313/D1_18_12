@@ -44,11 +44,18 @@ class Scanner(Protocol):
     def scan_document(self, doc: str) -> str: ...
 
 
-# TODO 1: SimplePrinter: chỉ có print_document, trả về "printed {doc}"
-# TODO 2: OfficeMachine: có print_document ("printed {doc}") và scan_document ("scanned {doc}")
-#         Không cần kế thừa Printer/Scanner: Protocol chỉ cần có đúng method.
+class SimplePrinter:
+    def print_document(self, doc: str) -> str:
+        return f"printed {doc}"
+
+
+class OfficeMachine:
+    def print_document(self, doc: str) -> str:
+        return f"printed {doc}"
+
+    def scan_document(self, doc: str) -> str:
+        return f"scanned {doc}"
 
 
 def print_all(printers: Iterable[Printer], doc: str) -> list[str]:
-    # TODO 3: in doc trên mọi máy
-    raise NotImplementedError("TODO: print_all")
+    return [printer.print_document(doc) for printer in printers]

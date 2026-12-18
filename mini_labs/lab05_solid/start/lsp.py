@@ -34,13 +34,26 @@ class RefundablePaymentMethod(PaymentMethod):
     def refund(self, transaction_id: str) -> str: ...
 
 
-# TODO 1: CardPayment và WalletPayment: thanh toán VÀ hoàn tiền được.
-#         pay trả về "card paid {amount}" / "wallet paid {amount}"
-#         refund trả về "card refunded {transaction_id}" / "wallet refunded {transaction_id}"
-# TODO 2: GiftCardPayment: chỉ thanh toán được, trả về "gift card paid {amount}".
-#         Chọn class cha sao cho nó KHÔNG phải cài refund.
+class CardPayment(RefundablePaymentMethod):
+    def pay(self, amount: int) -> str:
+        return f"card paid {amount}"
+
+    def refund(self, transaction_id: str) -> str:
+        return f"card refunded {transaction_id}"
+
+
+class WalletPayment(RefundablePaymentMethod):
+    def pay(self, amount: int) -> str:
+        return f"wallet paid {amount}"
+
+    def refund(self, transaction_id: str) -> str:
+        return f"wallet refunded {transaction_id}"
+
+
+class GiftCardPayment(PaymentMethod):
+    def pay(self, amount: int) -> str:
+        return f"gift card paid {amount}"
 
 
 def refund_all(methods: list[RefundablePaymentMethod], transaction_id: str) -> list[str]:
-    # TODO 3: gọi refund trên từng phương thức, không cần kiểm tra isinstance
-    raise NotImplementedError("TODO: refund_all")
+    return [method.refund(transaction_id) for method in methods]

@@ -26,7 +26,7 @@ class PaymentProviderFactory(ABC):
     def create_refund_service(self) -> RefundService: ...
 
 
-# ---------- Họ VNPay (ví dụ mẫu) ----------
+# ---------- Họ VNPay ----------
 
 
 class VnpayGateway(PaymentGateway):
@@ -51,9 +51,27 @@ class VnpayFactory(PaymentProviderFactory):
 
 
 # ---------- Họ MoMo ----------
-# TODO 1: MomoGateway – charge trả về "MOMO-1", "MOMO-2", ...
-# TODO 2: MomoRefundService – chỉ hoàn được mã bắt đầu bằng "MOMO-"
-# TODO 3: MomoFactory – tạo đúng hai sản phẩm của họ MoMo
+
+
+class MomoGateway(PaymentGateway):
+    def __init__(self) -> None:
+        self._ids = itertools.count(1)
+
+    def charge(self, amount: int) -> str:
+        return f"MOMO-{next(self._ids)}"
+
+
+class MomoRefundService(RefundService):
+    def refund(self, transaction_id: str) -> bool:
+        return transaction_id.startswith("MOMO-")
+
+
+class MomoFactory(PaymentProviderFactory):
+    def create_gateway(self) -> PaymentGateway:
+        return MomoGateway()
+
+    def create_refund_service(self) -> RefundService:
+        return MomoRefundService()
 
 
 # ---------- Code dùng: không biết đang làm việc với nhà cung cấp nào ----------

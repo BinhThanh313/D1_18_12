@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import secrets
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -28,6 +29,11 @@ def new_token() -> str:
     return secrets.token_urlsafe(32)
 
 
+def _hash(token: str) -> str:
+    # Chỉ lưu mã băm: lộ dữ liệu lưu trữ cũng không suy ra được token gốc.
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
 @dataclass
 class _Record:
     email: str
@@ -45,20 +51,30 @@ class ResetTokenService:
         self._clock = clock
         self._ttl = ttl
         self._token_factory = token_factory
-        self._records: dict[str, _Record] = {}  # khoá: token
+        self._records: dict[str, _Record] = {}  # khoá: mã băm của token
 
     def issue(self, email: str) -> str:
-        # TODO 1: chuẩn hoá email (bỏ khoảng trắng hai đầu, viết thường)
-        # TODO 2: huỷ token cũ của cùng email (xoá khỏi self._records)
-        # TODO 3: tạo token bằng self._token_factory(), lưu _Record với hạn = clock() + ttl
-        raise NotImplementedError("TODO: issue")
+        normalized = email.strip().lower()
+        self._records = {
+            key: record for key, record in self._records.items() if record.email != normalized
+        }
+        token = self._token_factory()
+        self._records[_hash(token)] = _Record(normalized, self._clock() + self._ttl)
+        return token
 
     def verify(self, token: str) -> str:
-        # TODO 4: không có token hoặc đã dùng -> InvalidTokenError
-        # TODO 5: clock() >= expires_at -> ExpiredTokenError
-        # TODO 6: hợp lệ -> trả về email
-        raise NotImplementedError("TODO: verify")
+        record = self._find_usable(token)
+        return record.email
 
     def consume(self, token: str) -> str:
-        # TODO 7: gọi verify, đánh dấu used = True, trả về email
-        raise NotImplementedError("TODO: consume")
+        record = self._find_usable(token)
+        record.used = True
+        return record.email
+
+    def _find_usable(self, token: str) -> _Record:
+        record = self._records.get(_hash(token))
+        if record is None or record.used:
+            raise InvalidTokenError("Token không hợp lệ")
+        if self._clock() >= record.expires_at:
+            raise ExpiredTokenError("Token đã hết hạn")
+        return record

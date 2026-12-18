@@ -17,7 +17,7 @@ class ProductRepository(Protocol):
 
 
 class DatabaseProductRepository:
-    """Giả lập database chậm; đếm số lần bị gọi. KHÔNG sửa class này."""
+    """Giả lập database chậm; đếm số lần bị gọi."""
 
     def __init__(self, products: list[Product]) -> None:
         self._products = {product.product_id: product for product in products}
@@ -34,8 +34,9 @@ class CachedProductRepository:
         self._cache: dict[int, Product | None] = {}
 
     def find(self, product_id: int) -> Product | None:
-        # TODO 1: chưa có trong cache thì hỏi self._inner rồi lưu lại (kể cả kết quả None)
-        raise NotImplementedError("TODO: CachedProductRepository.find")
+        if product_id not in self._cache:
+            self._cache[product_id] = self._inner.find(product_id)
+        return self._cache[product_id]
 
 
 class LoggingProductRepository:
@@ -44,6 +45,6 @@ class LoggingProductRepository:
         self._log = log
 
     def find(self, product_id: int) -> Product | None:
-        # TODO 2: gọi self._inner.find, ghi vào log dòng "find(<id>) -> <tên hoặc None>",
-        #         trả về kết quả
-        raise NotImplementedError("TODO: LoggingProductRepository.find")
+        product = self._inner.find(product_id)
+        self._log.append(f"find({product_id}) -> {product.name if product else None}")
+        return product

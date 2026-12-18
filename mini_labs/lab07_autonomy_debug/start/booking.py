@@ -1,4 +1,4 @@
-"""Đặt phòng họp."""
+"""Đặt phòng họp (đã sửa BK-1 tới BK-4, xem GIAI_THICH.md)."""
 
 from __future__ import annotations
 
@@ -18,12 +18,16 @@ class Booking:
     owner: str
 
 
+def normalize_room(room: str) -> str:
+    return room.strip().casefold()
+
+
 def duration_minutes(booking: Booking) -> int:
-    return (booking.end - booking.start).seconds // 60
+    return int((booking.end - booking.start).total_seconds() // 60)
 
 
 def overlaps(a: Booking, b: Booking) -> bool:
-    return a.start <= b.end and b.start <= a.end
+    return a.start < b.end and b.start < a.end
 
 
 class BookingCalendar:
@@ -33,8 +37,9 @@ class BookingCalendar:
     def book(self, booking: Booking) -> None:
         if booking.end <= booking.start:
             raise ValueError("Giờ kết thúc phải sau giờ bắt đầu")
+        room = normalize_room(booking.room)
         for existing in self._bookings:
-            if existing.room == booking.room and overlaps(existing, booking):
+            if normalize_room(existing.room) == room and overlaps(existing, booking):
                 raise BookingConflictError(
                     f"{booking.room} đã được {existing.owner} đặt "
                     f"{existing.start:%H:%M}-{existing.end:%H:%M}"
@@ -42,5 +47,8 @@ class BookingCalendar:
         self._bookings.append(booking)
 
     def schedule_of(self, room: str) -> list[Booking]:
-        result = [booking for booking in self._bookings if booking.room == room]
-        return result.sort(key=lambda booking: booking.start)
+        wanted = normalize_room(room)
+        return sorted(
+            (booking for booking in self._bookings if normalize_room(booking.room) == wanted),
+            key=lambda booking: booking.start,
+        )

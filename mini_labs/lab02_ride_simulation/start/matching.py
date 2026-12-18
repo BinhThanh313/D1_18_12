@@ -34,6 +34,12 @@ def find_nearest_driver(
     max_km: float = 5.0,
     min_battery: int = 20,
 ) -> Driver | None:
-    # TODO: lọc tài xế available, pin >= min_battery, cách điểm đón <= max_km;
-    #       trả về người gần nhất, không có ai thì trả về None.
-    raise NotImplementedError("TODO: find_nearest_driver")
+    candidates = [
+        (distance_km(lat, lng, driver.lat, driver.lng), driver)
+        for driver in drivers
+        if driver.available and driver.battery_percent >= min_battery
+    ]
+    in_range = [(distance, driver) for distance, driver in candidates if distance <= max_km]
+    if not in_range:
+        return None
+    return min(in_range, key=lambda pair: pair[0])[1]

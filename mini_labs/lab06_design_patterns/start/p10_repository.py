@@ -26,7 +26,7 @@ class OrderRepository(Protocol):
 
 
 class SqliteOrderRepository:
-    """Bản dùng database thật (SQLite trong bộ nhớ, có sẵn trong Python). Đọc để tham khảo."""
+    """Bản dùng database thật (SQLite trong bộ nhớ, có sẵn trong Python)."""
 
     def __init__(self, connection: sqlite3.Connection | None = None) -> None:
         self._db = connection or sqlite3.connect(":memory:")
@@ -63,16 +63,18 @@ class InMemoryOrderRepository:
         self._orders: dict[int, Order] = {}
 
     def add(self, order: Order) -> None:
-        # TODO 1: trùng order_id thì ném ValueError (giống SQLite báo lỗi khoá chính)
-        raise NotImplementedError("TODO: add")
+        if order.order_id in self._orders:
+            raise ValueError(f"Đơn {order.order_id} đã tồn tại")
+        self._orders[order.order_id] = order
 
     def find_by_id(self, order_id: int) -> Order | None:
-        # TODO 2
-        raise NotImplementedError("TODO: find_by_id")
+        return self._orders.get(order_id)
 
     def paid_orders_of(self, user_id: int) -> list[Order]:
-        # TODO 3: lọc theo user_id và status "paid", sắp theo order_id tăng dần
-        raise NotImplementedError("TODO: paid_orders_of")
+        return sorted(
+            (o for o in self._orders.values() if o.user_id == user_id and o.status == "paid"),
+            key=lambda o: o.order_id,
+        )
 
 
 class OrderStats:

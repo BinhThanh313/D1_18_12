@@ -48,16 +48,13 @@ class InMemoryOrderRepository:
     """Lưu đơn trong dict; dùng cho test và chạy thử."""
 
     def __init__(self, orders: list[Order] | None = None) -> None:
-        # TODO 1: lưu các đơn vào một dict theo order_id
-        raise NotImplementedError("TODO: InMemoryOrderRepository.__init__")
+        self._orders = {order.order_id: order for order in orders or []}
 
     def get(self, order_id: int) -> Order | None:
-        # TODO 2
-        raise NotImplementedError("TODO: get")
+        return self._orders.get(order_id)
 
     def save(self, order: Order) -> None:
-        # TODO 3
-        raise NotImplementedError("TODO: save")
+        self._orders[order.order_id] = order
 
 
 class OrderService:
@@ -65,7 +62,11 @@ class OrderService:
         self._orders = orders
 
     def mark_paid(self, order_id: int) -> Order:
-        # TODO 4: không có đơn -> OrderNotFoundError
-        #         status khác "pending" -> InvalidOrderStateError
-        #         hợp lệ -> status = "paid", save, trả về đơn
-        raise NotImplementedError("TODO: mark_paid")
+        order = self._orders.get(order_id)
+        if order is None:
+            raise OrderNotFoundError(f"Không có đơn {order_id}")
+        if order.status != "pending":
+            raise InvalidOrderStateError(f"Đơn {order_id} đang ở trạng thái {order.status}")
+        order.status = "paid"
+        self._orders.save(order)
+        return order

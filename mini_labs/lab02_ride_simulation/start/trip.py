@@ -18,11 +18,10 @@ class InvalidTransitionError(Exception):
     pass
 
 
-# TODO 1: mỗi trạng thái được phép chuyển sang những trạng thái nào?
 ALLOWED_TRANSITIONS: dict[TripStatus, set[TripStatus]] = {
-    TripStatus.REQUESTED: set(),
-    TripStatus.MATCHED: set(),
-    TripStatus.IN_PROGRESS: set(),
+    TripStatus.REQUESTED: {TripStatus.MATCHED, TripStatus.CANCELLED},
+    TripStatus.MATCHED: {TripStatus.IN_PROGRESS, TripStatus.CANCELLED},
+    TripStatus.IN_PROGRESS: {TripStatus.COMPLETED},
     TripStatus.COMPLETED: set(),
     TripStatus.CANCELLED: set(),
 }
@@ -52,7 +51,9 @@ class Trip:
         self.cancel_reason = reason
 
     def _move_to(self, new_status: TripStatus) -> None:
-        # TODO 2: chuyển không có trong ALLOWED_TRANSITIONS -> InvalidTransitionError
-        #         (thông báo nên ghi rõ từ trạng thái nào sang trạng thái nào)
-        # TODO 3: cập nhật self.status và thêm new_status vào self.history
-        raise NotImplementedError("TODO: _move_to")
+        if new_status not in ALLOWED_TRANSITIONS[self.status]:
+            raise InvalidTransitionError(
+                f"Không thể chuyển từ {self.status.value} sang {new_status.value}"
+            )
+        self.status = new_status
+        self.history.append(new_status)

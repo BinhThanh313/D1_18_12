@@ -19,13 +19,21 @@ class ExpressShipping:
         return int(30_000 + 4_000 * distance_km + 5_000 * weight_kg)
 
 
-# TODO 1: EconomyShipping: 10.000đ + 1.000đ/km; hàng nặng hơn 10 kg cộng thêm 20.000đ
+class EconomyShipping:
+    HEAVY_KG = 10
+    HEAVY_SURCHARGE = 20_000
+
+    def calculate(self, weight_kg: float, distance_km: float) -> int:
+        fee = 10_000 + 1_000 * distance_km
+        if weight_kg > self.HEAVY_KG:
+            fee += self.HEAVY_SURCHARGE
+        return int(fee)
 
 
 STRATEGIES: dict[str, ShippingFeeStrategy] = {
     "standard": StandardShipping(),
     "express": ExpressShipping(),
-    # TODO 2: đăng ký "economy"
+    "economy": EconomyShipping(),
 }
 
 
@@ -38,11 +46,15 @@ class ShippingCalculator:
 
 
 def choose_strategy(name: str) -> ShippingFeeStrategy:
-    # TODO 3: lấy từ STRATEGIES; tên không có thì ném ValueError (không phải KeyError)
-    raise NotImplementedError("TODO: choose_strategy")
+    try:
+        return STRATEGIES[name]
+    except KeyError:
+        raise ValueError(f"Không có phương thức giao hàng '{name}'") from None
 
 
 def cheapest(weight_kg: float, distance_km: float) -> tuple[str, int]:
-    # TODO 4: tính phí với mọi chiến lược trong STRATEGIES, trả về (tên, phí) rẻ nhất.
-    #         Không viết if/elif theo tên chiến lược.
-    raise NotImplementedError("TODO: cheapest")
+    fees = {
+        name: strategy.calculate(weight_kg, distance_km) for name, strategy in STRATEGIES.items()
+    }
+    name = min(fees, key=fees.__getitem__)
+    return name, fees[name]
