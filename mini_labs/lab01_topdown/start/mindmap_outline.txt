@@ -1,43 +1,12 @@
 Quên mật khẩu
 	Yêu cầu đặt lại
 		Form nhập email
-		Kiểm tra định dạng email
-		Thông báo chung chung
+		TODO
 	Tạo token
-		Sinh token ngẫu nhiên
-		Lưu mã băm token
-		Hạn dùng 15 phút
-		Huỷ token cũ
+		TODO
 	Gửi email
-		Mẫu email đặt lại
-		Link chứa token
-		Hàng đợi gửi mail
+		TODO
 	Đặt mật khẩu mới
-		Kiểm tra token
-		Form mật khẩu mới
-		Kiểm tra độ mạnh
-		Đánh dấu token đã dùng
-		Đăng xuất phiên cũ
+		TODO
 	Bảo mật và vận hành
-		Giới hạn số lần yêu cầu
-		Ghi log sự kiện
-		Kiểm thử tự động
-
-Ghi chú (đưa vào Note F4 trên XMind):
-- "Thông báo chung chung": luôn báo "Nếu email tồn tại, bạn sẽ nhận được thư" để không lộ email nào đã đăng ký.
-- "Lưu mã băm token": DB chỉ giữ SHA-256 của token; lộ DB cũng không dùng được token.
-- "Đăng xuất phiên cũ": nếu tài khoản bị chiếm, đổi mật khẩu phải đẩy kẻ xấu ra.
-
-Label gợi ý: SMTP (Gửi email), Redis (Giới hạn số lần yêu cầu), MVP (các node bắt buộc).
-Relationship gợi ý: Lưu mã băm token -> Kiểm tra token ("so sánh mã băm").
-Boundary "MVP": Form nhập email, Sinh token ngẫu nhiên, Lưu mã băm token, Hạn dùng 15 phút,
-  Link chứa token, Kiểm tra token, Form mật khẩu mới, Đánh dấu token đã dùng.
-
-Danh sách task:
-TASK-1  Sinh token, lưu mã băm, hạn 15 phút, huỷ token cũ     ~2h   (Phần C của lab)
-TASK-2  Form yêu cầu đặt lại + thông báo chung chung          ~1h
-TASK-3  Mẫu email + gửi qua hàng đợi                          ~2h
-TASK-4  Form mật khẩu mới + kiểm tra độ mạnh                  ~2h
-TASK-5  Đánh dấu token đã dùng + đăng xuất phiên cũ            ~1h
-TASK-6  Giới hạn số lần yêu cầu theo email và IP              ~2h
-TASK-7  Log sự kiện + test tự động cho cả luồng                ~2h
+		TODO

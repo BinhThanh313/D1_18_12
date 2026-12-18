@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import re
 from typing import Protocol
 
 
@@ -28,10 +27,9 @@ class Notifier(Protocol):
 
 def to_international(phone: str) -> str:
     """'0912 345 678' hoặc '+84912345678' -> '84912345678'."""
-    digits = re.sub(r"[\s.\-]", "", phone).removeprefix("+")
-    if digits.startswith("0"):
-        return "84" + digits[1:]
-    return digits
+    # TODO 1: bỏ khoảng trắng, dấu chấm, dấu gạch; bỏ '+' ở đầu;
+    #         nếu bắt đầu bằng '0' thì thay '0' bằng '84'
+    raise NotImplementedError("TODO: to_international")
 
 
 class LegacySmsAdapter:
@@ -39,4 +37,6 @@ class LegacySmsAdapter:
         self._client = client
 
     def send(self, to: str, message: str) -> bool:
-        return self._client.send_text(to_international(to), message, priority=1) == 0
+        # TODO 2: đổi số sang dạng quốc tế, gọi send_text với priority=1,
+        #         trả về True nếu mã trả về là 0
+        raise NotImplementedError("TODO: LegacySmsAdapter.send")

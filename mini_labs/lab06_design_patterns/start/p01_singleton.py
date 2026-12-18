@@ -10,11 +10,10 @@ class AppConfig:
     _items: dict[str, Any]
 
     def __new__(cls) -> AppConfig:
-        if cls._instance is None:
-            instance = super().__new__(cls)
-            instance._items = {"app_name": "Shop"}
-            cls._instance = instance
-        return cls._instance
+        # TODO: nếu cls._instance chưa có thì tạo bằng super().__new__(cls),
+        #       gán _items = {"app_name": "Shop"}, lưu vào cls._instance.
+        #       Luôn trả về cls._instance.
+        raise NotImplementedError("TODO: AppConfig.__new__")
 
     def get(self, key: str, default: Any = None) -> Any:
         return self._items.get(key, default)

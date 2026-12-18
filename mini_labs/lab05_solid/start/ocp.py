@@ -40,7 +40,8 @@ class FixedDiscount:
     value: float
 
     def apply(self, amount: float) -> float:
-        return min(self.value, amount)
+        # TODO 1: giảm đúng `value`, nhưng không giảm quá `amount`
+        raise NotImplementedError("TODO: FixedDiscount")
 
 
 @dataclass(frozen=True)
@@ -49,17 +50,8 @@ class VipDiscount:
     cap: float = 200_000
 
     def apply(self, amount: float) -> float:
-        return min(amount * self.rate, self.cap)
-
-
-@dataclass(frozen=True)
-class BirthdayDiscount:
-    """Bài thêm trong README: thêm loại mới mà không sửa dòng code cũ nào."""
-
-    value: float = 50_000
-
-    def apply(self, amount: float) -> float:
-        return min(self.value, amount)
+        # TODO 2: giảm amount * rate, tối đa `cap`
+        raise NotImplementedError("TODO: VipDiscount")
 
 
 def checkout_total(amount: float, rules: Iterable[DiscountRule]) -> float:

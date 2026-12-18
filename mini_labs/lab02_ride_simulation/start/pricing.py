@@ -18,21 +18,20 @@ def round_up(amount: float) -> int:
 
 
 def raw_fare(distance_km: float) -> float:
-    if distance_km < 0:
-        raise ValueError("Quãng đường không được âm")
-    extra_km = max(0.0, distance_km - OPENING_KM)
-    return OPENING_FEE + extra_km * PRICE_PER_KM
+    # TODO 1: OPENING_FEE cho 2 km đầu, phần vượt tính PRICE_PER_KM mỗi km (chưa làm tròn)
+    raise NotImplementedError("TODO: raw_fare")
 
 
 def fixed_fare(distance_km: float) -> int:
-    return round_up(raw_fare(distance_km))
+    # TODO 2: làm tròn lên raw_fare
+    raise NotImplementedError("TODO: fixed_fare")
 
 
 def surge_multiplier(demand: int, supply: int) -> float:
-    if supply <= 0:
-        return MAX_SURGE
-    return min(MAX_SURGE, max(MIN_SURGE, demand / supply))
+    # TODO 3: demand / supply, kẹp trong [MIN_SURGE, MAX_SURGE]; supply == 0 -> MAX_SURGE
+    raise NotImplementedError("TODO: surge_multiplier")
 
 
 def surge_fare(distance_km: float, demand: int, supply: int) -> int:
-    return round_up(raw_fare(distance_km) * surge_multiplier(demand, supply))
+    # TODO 4: raw_fare * hệ số, rồi mới làm tròn lên
+    raise NotImplementedError("TODO: surge_fare")

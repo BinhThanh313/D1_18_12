@@ -1,4 +1,4 @@
-﻿# Lab 07 – Autonomy at Work: xử lý ticket lỗi như đi làm thật
+# Lab 07 – Autonomy at Work: xử lý ticket lỗi như đi làm thật
 
 Liên quan: mục 5 (quy trình 7 bước, cách đặt câu hỏi có ngữ cảnh, timebox).
 
@@ -27,7 +27,7 @@ Quy tắc nghiệp vụ (đã thống nhất với Product Owner):
 
 | Bước trong mục 5.1 | Việc cần làm trong lab |
 | --- | --- |
-| 1. Tiếp nhận | Đọc 4 ticket. Mở `start/report.md`, ghi giờ bắt đầu |
+| 1. Tiếp nhận | Đọc 4 ticket. Mở `start/NHAT_KY_DEBUG.md`, ghi giờ bắt đầu |
 | 2. Phân tích, làm rõ | Với mỗi ticket, viết lại bằng lời của bạn: *mong đợi gì, thực tế ra sao*. Điểm nào chưa rõ thì ghi vào nhật ký |
 | 3. Nghiên cứu | Chạy test để **tái hiện** lỗi. Mỗi ticket có một test tên `test_bk1_...`, `test_bk2_...` |
 | 4. Lập kế hoạch | Sắp thứ tự xử lý 4 ticket, ước lượng thời gian từng cái |

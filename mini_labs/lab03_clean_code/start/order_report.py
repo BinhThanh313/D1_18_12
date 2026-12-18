@@ -1,47 +1,27 @@
-"""Báo cáo các đơn hàng đã thanh toán của một khách hàng."""
-
-from __future__ import annotations
-
-from collections.abc import Iterable, Mapping
-from typing import Any
-
-VAT_RATE = 0.1
-VIP_DISCOUNT_RATE = 0.1
-BULK_DISCOUNT_RATE = 0.05
-BULK_DISCOUNT_THRESHOLD = 500_000
-BILLABLE_STATUSES = frozenset({"paid", "shipped"})
-
-Order = Mapping[str, Any]
+import json, os, sys
 
 
-def order_subtotal(order: Order) -> float:
-    return sum(item["price"] * item["qty"] for item in order["items"])
-
-
-def apply_discount(amount: float, customer_type: str) -> float:
-    if customer_type == "vip":
-        return amount - amount * VIP_DISCOUNT_RATE
-    if amount > BULK_DISCOUNT_THRESHOLD:
-        return amount - amount * BULK_DISCOUNT_RATE
-    return amount
-
-
-def with_vat(amount: float) -> float:
-    return amount + amount * VAT_RATE
-
-
-def order_total(order: Order, customer_type: str) -> float:
-    return with_vat(apply_discount(order_subtotal(order), customer_type))
-
-
-def build_order_report(orders: Iterable[Order], customer_type: str) -> list[str]:
-    billable = [order for order in orders if order["status"] in BILLABLE_STATUSES]
-    totals = [(order["id"], order_total(order, customer_type)) for order in billable]
-
-    grand_total = sum(amount for _, amount in totals)
-    average = grand_total / len(totals) if totals else 0
-
-    lines = [f"{order_id}: {round(amount)}" for order_id, amount in totals]
-    lines.append(f"TOTAL: {round(grand_total)}")
-    lines.append(f"AVG: {round(average)}")
-    return lines
+def proc(d, t):
+    r = []
+    tot = 0
+    for i in d:
+        if i["status"] != "cancelled":
+            if i["status"] == "paid" or i["status"] == "shipped":
+                s = 0
+                for x in i["items"]:
+                    s = s + x["price"] * x["qty"]
+                if t == "vip":
+                    s = s - s * 0.1
+                else:
+                    if s > 500000:
+                        s = s - s * 0.05
+                s = s + s * 0.1
+                tot = tot + s
+                r.append(str(i["id"]) + ": " + str(round(s)))
+    try:
+        avg = tot / len(r)
+    except:
+        avg = 0
+    r.append("TOTAL: " + str(round(tot)))
+    r.append("AVG: " + str(round(avg)))
+    return r

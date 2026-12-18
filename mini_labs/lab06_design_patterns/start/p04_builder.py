@@ -32,19 +32,17 @@ class ReportBuilder:
         return self
 
     def between(self, date_from: date, date_to: date) -> ReportBuilder:
-        self._date_from = date_from
-        self._date_to = date_to
-        return self
+        # TODO 1: lưu hai ngày, trả về self để gọi nối chuỗi được
+        raise NotImplementedError("TODO: between")
 
     def limit(self, rows: int) -> ReportBuilder:
-        self._limit = rows
-        return self
+        # TODO 2: lưu số dòng, trả về self
+        raise NotImplementedError("TODO: limit")
 
     def build(self) -> Report:
-        if not self._columns:
-            raise ValueError("Báo cáo cần ít nhất một cột")
-        if self._date_from and self._date_to and self._date_from > self._date_to:
-            raise ValueError("Ngày bắt đầu phải trước hoặc bằng ngày kết thúc")
-        if self._limit is not None and self._limit <= 0:
-            raise ValueError("limit phải lớn hơn 0")
-        return Report(self._title, self._columns, self._date_from, self._date_to, self._limit)
+        # TODO 3: ném ValueError nếu:
+        #   - chưa có cột nào
+        #   - date_from > date_to
+        #   - limit đã đặt nhưng <= 0
+        # rồi tạo Report
+        raise NotImplementedError("TODO: build")

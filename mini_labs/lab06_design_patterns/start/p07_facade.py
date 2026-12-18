@@ -5,7 +5,7 @@ from __future__ import annotations
 import itertools
 from dataclasses import dataclass
 
-# ---------- Các hệ thống con ----------
+# ---------- Các hệ thống con (đã viết sẵn, không cần sửa) ----------
 
 
 class OutOfStockError(Exception):
@@ -90,15 +90,10 @@ class CheckoutFacade:
         self._order_ids = itertools.count(1)
 
     def place_order(self, email: str, items: dict[str, int]) -> Order:
-        self._inventory.reserve(items)
-        amount = sum(self._prices[sku] * qty for sku, qty in items.items())
-        try:
-            transaction_id = self._payment.charge(email, amount)
-        except PaymentFailedError:
-            self._inventory.release(items)
-            raise
-
-        order = Order(next(self._order_ids), email, dict(items), amount, transaction_id)
-        self._shipping.schedule(order.order_id)
-        self._mailer.send_confirmation(email, order.order_id)
-        return order
+        # TODO: theo thứ tự
+        #   1. giữ hàng (hết hàng thì OutOfStockError tự bay ra, chưa trừ tiền)
+        #   2. tính tiền = tổng giá x số lượng
+        #   3. trừ tiền; nếu PaymentFailedError thì TRẢ LẠI hàng đã giữ rồi ném lỗi tiếp
+        #   4. tạo Order với mã next(self._order_ids)
+        #   5. hẹn giao hàng, gửi email xác nhận, trả về Order
+        raise NotImplementedError("TODO: place_order")

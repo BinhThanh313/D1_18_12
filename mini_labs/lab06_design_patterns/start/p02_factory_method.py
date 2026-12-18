@@ -21,6 +21,8 @@ class SmsNotifier(Notifier):
 
 
 class NotificationService(ABC):
+    """KHÔNG sửa class này khi thêm kênh mới."""
+
     @abstractmethod
     def create_notifier(self) -> Notifier:
         """Factory method."""
@@ -34,16 +36,7 @@ class EmailNotificationService(NotificationService):
         return EmailNotifier()
 
 
-class SmsNotificationService(NotificationService):
-    def create_notifier(self) -> Notifier:
-        return SmsNotifier()
-
-
-class ZaloNotifier(Notifier):
-    def send(self, to: str, message: str) -> str:
-        return f"[zalo] {to}: {message}"
-
-
-class ZaloNotificationService(NotificationService):
-    def create_notifier(self) -> Notifier:
-        return ZaloNotifier()
+# TODO 1: SmsNotificationService – factory method trả về SmsNotifier
+# TODO 2: thêm kênh Zalo:
+#         ZaloNotifier.send trả về "[zalo] {to}: {message}"
+#         ZaloNotificationService – factory method trả về ZaloNotifier

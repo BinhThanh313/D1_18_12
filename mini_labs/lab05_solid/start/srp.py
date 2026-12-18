@@ -40,18 +40,19 @@ class InvoiceService:
         return text
 
 
-# ---------- TUÂN THỦ ----------
+# ---------- TUÂN THỦ: bạn viết ----------
 
 
 class InvoiceCalculator:
     def total(self, invoice: Invoice) -> int:
-        return sum(line.price * line.qty for line in invoice.lines)
+        # TODO: tổng price * qty của mọi dòng
+        raise NotImplementedError("TODO: InvoiceCalculator.total")
 
 
 class InvoiceRenderer:
     def render(self, invoice: Invoice, total: int) -> str:
-        rows = [f"- {line.name} x{line.qty}: {line.price * line.qty}" for line in invoice.lines]
-        return "\n".join([f"Hoá đơn {invoice.number}", *rows, f"Tổng: {total}"])
+        # TODO: tạo nội dung giống hệt InvoiceService.process
+        raise NotImplementedError("TODO: InvoiceRenderer.render")
 
 
 class InvoiceSender:
@@ -59,7 +60,8 @@ class InvoiceSender:
         self.outbox: list[tuple[str, str]] = []
 
     def send(self, to: str, text: str) -> None:
-        self.outbox.append((to, text))
+        # TODO: thêm (to, text) vào outbox
+        raise NotImplementedError("TODO: InvoiceSender.send")
 
 
 class InvoiceWorkflow:
@@ -76,7 +78,5 @@ class InvoiceWorkflow:
         self._sender = sender
 
     def process(self, invoice: Invoice) -> str:
-        total = self._calculator.total(invoice)
-        text = self._renderer.render(invoice, total)
-        self._sender.send(invoice.customer_email, text)
-        return text
+        # TODO: tính tổng -> render -> gửi tới invoice.customer_email -> trả về nội dung
+        raise NotImplementedError("TODO: InvoiceWorkflow.process")
