@@ -99,6 +99,8 @@ Bổ sung trên XMind:
 - **Boundary "MVP":** Trang giỏ hàng, Trang thanh toán, Tạo đơn hàng, Xử lý thanh toán.
 - **Kiểm tra hai chiều:** trên xuống – bốn tầng trả lời "làm thế nào để có chức năng đặt hàng"; dưới lên – đủ giao diện, logic, dữ liệu và vận hành thì chức năng chạy được.
 
+![Mindmap chức năng đặt hàng online](images/mindmap-dat-hang-online.jpg)
+
 Từ cây này có thể chuyển thẳng thành danh sách task: mỗi node tầng 3 là một đầu việc giao được cho một người.
 
 ### 1.7 Checklist trước khi hoàn thiện sơ đồ
