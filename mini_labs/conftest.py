@@ -5,8 +5,8 @@ def pytest_addoption(parser):
     parser.addoption(
         "--target",
         choices=["start", "solution"],
-        default="start",
-        help="Chạy test với code trong start/ (mặc định) hoặc solution/",
+        default="solution",
+        help="Chạy test với code trong solution/ (mặc định – bài làm hoàn chỉnh) hoặc start/ (đề gốc)",
     )
 
 

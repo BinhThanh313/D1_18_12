@@ -1,15 +1,15 @@
-"""Nạp code của lab từ thư mục start/ hoặc solution/.
+"""Nạp code của lab từ thư mục solution/ (bài làm hoàn chỉnh) hoặc start/ (đề gốc).
 
 Mỗi lab có cùng cấu trúc:
 
     labXX_ten/
-        start/      <- code của bạn (có TODO)
-        solution/   <- lời giải để đối chiếu
+        start/      <- đề gốc (giữ nguyên)
+        solution/   <- bài làm hoàn chỉnh
         tests/      <- test dùng chung cho cả hai
 
 Test gọi ``load(__file__, "ten_module")`` thay cho ``import`` thường,
 nhờ vậy cùng một file test chạy được với cả hai thư mục, chọn bằng
-``pytest --target=start`` (mặc định) hoặc ``pytest --target=solution``.
+``pytest --target=solution`` (mặc định) hoặc ``pytest --target=start``.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 from types import ModuleType
 
-TARGET = "start"
+TARGET = "solution"
 
 
 def load(test_file: str, module_name: str) -> ModuleType:

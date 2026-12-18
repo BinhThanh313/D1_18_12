@@ -41,10 +41,25 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```text
 labXX_ten/
     README.md     đề bài, các bước, câu hỏi suy nghĩ
-    start/        code của bạn: tìm các chỗ TODO
-    solution/     lời giải để đối chiếu SAU KHI làm xong
-    tests/        test dùng chung cho start/ và solution/
+    start/        đề gốc (giữ nguyên, không sửa để đối chiếu)
+    solution/     bài làm hoàn chỉnh (target mặc định khi chạy pytest)
+    tests/        bộ test dùng chung cho cả start/ và solution/
 ```
+
+## Kết quả kiểm thử (`solution/`)
+
+Chạy `pytest` trong thư mục `mini_labs` (mặc định kiểm tra `solution/`):
+
+| Lab | Số test | Kết quả |
+| --- | --- | --- |
+| `lab01_topdown` | 9 | 9 passed |
+| `lab02_ride_simulation` | 22 | 22 passed |
+| `lab03_clean_code` | 5 | 5 passed |
+| `lab04_code_quality` | 9 | 9 passed |
+| `lab05_solid` | 21 | 21 passed |
+| `lab06_design_patterns` | 60 | 60 passed |
+| `lab07_autonomy_debug` | 10 | 10 passed |
+| **Tổng cộng** | **136** | **136 passed** |
 
 ## Lệnh hay dùng
 
@@ -52,17 +67,17 @@ Luôn đứng trong thư mục `mini_labs` khi chạy.
 
 | Việc | Lệnh |
 | --- | --- |
-| Chạy test với code của bạn | `pytest lab05_solid` |
+| Chạy toàn bộ test (`solution/` – mặc định) | `pytest` |
+| Chạy test cho một lab | `pytest lab05_solid` |
 | Chạy một file test | `pytest lab06_design_patterns/tests/test_p08_strategy.py` |
 | Chạy test có tên chứa từ khoá | `pytest lab05_solid -k ocp` |
-| Đối chiếu với lời giải | `pytest lab05_solid --target=solution` |
-| Kiểm tra kiểu | `mypy lab04_code_quality/start` |
-| Kiểm tra code | `ruff check lab04_code_quality/start` |
-| Định dạng code | `ruff format lab03_clean_code/start` |
+| Chạy test trên đề gốc (`start/`) để đối chiếu | `pytest lab05_solid --target=start` |
+| Kiểm tra kiểu | `mypy lab04_code_quality/solution` |
+| Kiểm tra code | `ruff check lab04_code_quality/solution` |
+| Định dạng code | `ruff format lab03_clean_code/solution` |
 
 Ghi chú:
 
-- Lúc mới bắt đầu, phần lớn test sẽ **đỏ** (báo `NotImplementedError: TODO ...`). Đó là bình thường: nhiệm vụ của bạn là làm chúng xanh. Riêng Lab 03 xanh từ đầu vì là bài refactor. Một số test báo `ERROR` thay vì `FAILED`: nghĩa là lỗi xảy ra ngay ở phần chuẩn bị dữ liệu (fixture) vì class đó còn `TODO`, cũng là bình thường.
+- `pytest` mặc định chạy trên `solution/` (toàn bộ 136 test đều xanh). Khi chạy với `--target=start`, phần lớn test sẽ đỏ (`NotImplementedError: TODO ...`) vì `start/` giữ nguyên đề bài gốc (riêng Lab 03 xanh sẵn vì là bài refactor).
 - Chạy `mypy` cho **từng thư mục** (`.../start` hoặc `.../solution`), không chạy cả `mini_labs` một lúc, vì `start/` và `solution/` có module trùng tên.
 - Không sửa file trong `tests/`, trừ khi đề bài yêu cầu viết thêm test.
-- Thư mục `solution/` để đối chiếu, không phải để chép. Hãy tự làm tới khi test xanh hoặc hết timebox rồi mới mở.
