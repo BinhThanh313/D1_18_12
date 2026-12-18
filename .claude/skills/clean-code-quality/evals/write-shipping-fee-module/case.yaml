@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: write-shipping-fee-module
+expected_outcome: |
+  shipping.py và test_shipping.py: test pass, ruff và mypy sạch, có hằng số đặt tên, khoảng cách âm ném ngoại lệ, test có trường hợp biên.

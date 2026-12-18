@@ -1,0 +1,12 @@
+Quên mật khẩu
+	Yêu cầu đặt lại
+		Form nhập email
+		TODO
+	Tạo token
+		TODO
+	Gửi email
+		TODO
+	Đặt mật khẩu mới
+		TODO
+	Bảo mật và vận hành
+		TODO

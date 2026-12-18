@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: refactor-keeps-report-behavior
+expected_outcome: |
+  order_report.py được refactor: test có sẵn vẫn pass, ruff và mypy sạch, bỏ except trống, đặt tên hằng số và tên hàm rõ nghĩa.
+context:
+  scaffold_script: place-files.sh

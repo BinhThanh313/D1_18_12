@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-finds-inventory-bugs
+expected_outcome: |
+  review.md liệt kê đủ 7 lỗi cài sẵn trong inventory.py, mỗi lỗi có vị trí và cách sửa, inventory.py không bị sửa.
+context:
+  scaffold_script: place-files.sh
