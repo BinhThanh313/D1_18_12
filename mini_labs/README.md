@@ -11,8 +11,9 @@ Bộ bài thực hành đi kèm tài liệu *Phát triển năng lực Software 
 | [lab05_solid](lab05_solid/README.md) | 4.1 SOLID | 5 bài: mỗi nguyên tắc một bản vi phạm có sẵn, bạn viết bản tuân thủ | 2–3 giờ |
 | [lab06_design_patterns](lab06_design_patterns/README.md) | 4.2 10 Design Patterns | 10 bài nhỏ, mỗi pattern một file | 30–45 phút/pattern |
 | [lab07_autonomy_debug](lab07_autonomy_debug/README.md) | 5. Autonomy at Work | Xử lý 4 ticket lỗi theo quy trình 7 bước, có timebox và nhật ký | 60 phút |
+| [lab08_order_checkout](lab08_order_checkout/README.md) | 1.6, 3 & 4 (Tích hợp) | Hệ thống đặt hàng & thanh toán kết hợp 5 SOLID + 7 Patterns + SQLite/InMemory + Contract Tests | 4–6 giờ |
 
-Thứ tự gợi ý: 03 → 04 → 05 → 06 → 07 → 01 → 02. Lab 01 và 02 có thể làm xen kẽ bất cứ lúc nào.
+Thứ tự gợi ý: 03 → 04 → 05 → 06 → 07 → 01 → 02 → 08. Lab 01 và 02 có thể làm xen kẽ bất cứ lúc nào.
 
 ## Cài đặt (một lần)
 
@@ -59,7 +60,8 @@ Chạy `pytest` trong thư mục `mini_labs` (mặc định kiểm tra `solution
 | `lab05_solid` | 21 | 21 passed |
 | `lab06_design_patterns` | 60 | 60 passed |
 | `lab07_autonomy_debug` | 10 | 10 passed |
-| **Tổng cộng** | **136** | **136 passed** |
+| `lab08_order_checkout` | 41 | 41 passed |
+| **Tổng cộng** | **177** | **177 passed** |
 
 ## Lệnh hay dùng
 
@@ -78,6 +80,6 @@ Luôn đứng trong thư mục `mini_labs` khi chạy.
 
 Ghi chú:
 
-- `pytest` mặc định chạy trên `solution/` (toàn bộ 136 test đều xanh). Khi chạy với `--target=start`, phần lớn test sẽ đỏ (`NotImplementedError: TODO ...`) vì `start/` giữ nguyên đề bài gốc (riêng Lab 03 xanh sẵn vì là bài refactor).
+- `pytest` mặc định chạy trên `solution/` (toàn bộ 177 test đều xanh). Khi chạy với `--target=start`, phần lớn test sẽ đỏ (`NotImplementedError: TODO ...`) vì `start/` giữ nguyên đề bài gốc (riêng Lab 03 xanh sẵn vì là bài refactor).
 - Chạy `mypy` cho **từng thư mục** (`.../start` hoặc `.../solution`), không chạy cả `mini_labs` một lúc, vì `start/` và `solution/` có module trùng tên.
 - Không sửa file trong `tests/`, trừ khi đề bài yêu cầu viết thêm test.
